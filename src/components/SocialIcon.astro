@@ -1,0 +1,16 @@
+---
+// Line icons 1.5 px for Instagram and Facebook (footer only).
+interface Props { kind: "instagram" | "facebook"; }
+const { kind } = Astro.props;
+---
+<svg class="social-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+  {kind === "instagram" ? (
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="2.75" y="2.75" width="14.5" height="14.5" rx="4" />
+      <circle cx="10" cy="10" r="3.4" />
+      <circle cx="14.6" cy="5.4" r=".6" fill="currentColor" stroke="none" />
+    </g>
+  ) : (
+    <path d="M11.2 17.25v-6.4h2.2l.35-2.55H11.2V6.7c0-.74.22-1.25 1.28-1.25h1.36V3.17a18 18 0 0 0-2-.1c-1.97 0-3.32 1.2-3.32 3.4V8.3H6.3v2.55h2.22v6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+  )}
+</svg>

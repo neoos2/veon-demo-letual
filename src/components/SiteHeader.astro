@@ -1,0 +1,50 @@
+---
+// Dark header (always tone 3): logo → #hero, anchors, «Записатися»; on small screens a «Меню» sheet (popover works without scripts).
+import FutureLink from "./FutureLink.astro";
+import { salon, mainPhone, futurePages } from "../data/salon";
+const B = import.meta.env.BASE_URL;
+const anchors = [
+  { href: "#prices", label: "Ціни" },
+  { href: "#expertise", label: "Експертиза" },
+  { href: "#offers", label: "Сертифікати й акції" },
+  { href: "#visit", label: "Контакти" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="site-header__logo" href="#hero" aria-label="L'etual — на початок сторінки">
+      <picture>
+        <source srcset={B + "img/logo-white.webp"} type="image/webp" />
+        <img src={B + "img/logo-white.png"} width="133" height="98" alt="L'etual" />
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="site-header__cta" href={mainPhone.href} data-rec="W-R001, GA-R001, MA-R001">Записатися</a>
+    <button class="site-header__menu" type="button" data-rec="W-R005" popovertarget="menu-sheet" aria-controls="menu-sheet">Меню</button>
+  </div>
+  <div id="menu-sheet" class="menu-sheet" popover data-rec="W-R005">
+    <div class="container menu-sheet__inner">
+      <div class="menu-sheet__top">
+        <span class="menu-sheet__title">Меню</span>
+        <button class="menu-sheet__close" type="button" popovertarget="menu-sheet" popovertargetaction="hide">Закрити</button>
+      </div>
+      <nav aria-label="Меню">
+        <ul class="menu-sheet__anchors">
+          <li><a href="#hero">Початок</a></li>
+          {anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="menu-sheet__future" aria-label="Сторінки">
+        {futurePages.map((p) => <li><FutureLink>{p}</FutureLink></li>)}
+      </ul>
+      <div class="menu-sheet__book">
+        <a class="btn btn--primary" href={mainPhone.href}><span class="btn__text">Зателефонувати</span></a>
+        <a class="btn btn--outline" href={salon.direct} target="_blank" rel="noopener"><span class="btn__text">Написати в Direct</span></a>
+      </div>
+    </div>
+  </div>
+</header>

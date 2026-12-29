@@ -1,0 +1,91 @@
+/* Hallmark · shape: tone ladder · genre: editorial · theme: custom · job: book · idea: "сторінка фарбується, як волосся у колориста — від тону 3 до тону 10" · vibe: "теплий, експертний, спокійний, колір як ремесло"
+ * paper: #2B1E17 → #F7F1E8 (п'ять тонів) · accent: #C5A185 · display: Bona Nova · body: Onest · hero: H1 на всю ширину, під ним запис зліва і вертикальне фото, що перетинає межу секцій · nav: темна шапка з якорями і кнопкою запису + шкала тону зліва · footer: тон 3, чотири колонки · imagery: client photos · signature: шкала тону як навігація
+ * axes: dark/roman-serif/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (three own photos only), type carries the empty places instead of stock */
+/* Hallmark · waive 23 · accent share at 1280 counts the tone-3/tone-5 field and the gold H1 line · the page paper IS the tone ladder (concept §5 «Look — фон»), gold stays on buttons and one italic line */
+/* Hallmark · waive 44c · hero ends ~1026px at 1440 and the photo sits off the text centre · concept §5 «Перший екран»: vertical photo under the full-width H1 must cross into tone 5; headline, lead and both actions are inside the 1280x800 fold */
+/* Hallmark · answer F1 · straight apostrophe in L'etual / L'Oréal is the client's exact brand spelling (requirement), not a quote */
+/* Client design tokens — only from design/concept.md (veon-concept colors, fonts; «Дизайн-система для FULL»). */
+:root {
+  /* Tone ladder (colourist levels 3 · 5 · 7 · 9 · 10) */
+  --tone-3: #2B1E17;
+  --tone-5: #5C3F2C;
+  --tone-7: #B48D68;
+  --tone-9: #EADBC4;
+  --tone-10: #F7F1E8;
+  --gold: #C5A185;
+  --muted-on-dark: #CBB9A6;
+  --muted-on-light: #5E4A3D;
+
+  /* Roles (names of the demo base) */
+  --color-bg: var(--tone-3);
+  --color-text: var(--tone-10);
+  --color-accent: var(--gold);
+  --ink: var(--tone-3);
+  --paper: var(--tone-10);
+  --gold-hover: color-mix(in srgb, var(--gold) 82%, var(--tone-3));
+  --ink-hover: color-mix(in srgb, var(--tone-3) 78%, var(--tone-5));
+
+  /* Type */
+  --font-display: "Bona Nova", "Times New Roman", serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-18: 1.125rem;
+  --fs-28: 1.75rem;
+  --fs-44: 2.75rem;
+  --fs-69: 4.3125rem;
+  --fs-h1: clamp(2.75rem, 7.5vw, 6.5rem);
+  --fs-h2: clamp(2.25rem, 1.4rem + 3.4vw, 4.3125rem);
+  --lh-text: 1.55;
+  --lh-head: 1.08;
+
+  /* Space: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --section-y: var(--s-8);
+  --gutter: clamp(20px, 5vw, 72px);
+  --gap: 24px;
+  --container: 1320px;
+  --space: var(--gutter);
+
+  /* Parts */
+  --radius: 2px;
+  --btn-h: 52px;
+  --header-h: 60px;
+  --scale-w: 56px;
+  --line-w: 1px;
+  --border-w: 1.5px;
+  --focus-w: 2px;
+  --hero-overhang: 96px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-ui: 300ms;
+  --dur-photo: 600ms;
+  --reveal-y: 8px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-y: var(--s-10);
+    --hero-overhang: 120px;
+    --dur-photo: 900ms;
+    --reveal-y: 16px;
+  }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; --hero-overhang: 200px; }
+}
+@media (min-width: 1280px) {
+  :root { --gutter: max(5vw, 88px); }
+}

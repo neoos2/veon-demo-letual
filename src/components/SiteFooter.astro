@@ -1,0 +1,52 @@
+---
+// Footer, tone 3 («коріння»): brand, contacts, hours, pages. No giant logo.
+import FutureLink from "./FutureLink.astro";
+import Phones from "./Phones.astro";
+import SocialIcon from "./SocialIcon.astro";
+import { salon, futurePages } from "../data/salon";
+const B = import.meta.env.BASE_URL;
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col site-footer__brand">
+      <a class="site-footer__logo" href="#hero" aria-label="L'etual — на початок сторінки">
+        <picture>
+          <source srcset={B + "img/logo-white.webp"} type="image/webp" />
+          <img src={B + "img/logo-white.png"} width="133" height="98" alt="L'etual" />
+        </picture>
+      </a>
+      <p class="site-footer__muted">Експерт-салон L'Oréal у центрі Львова.</p>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__head">Контакти</h2>
+      <address>
+        <p>{salon.address}</p>
+        <Phones />
+        <p><a href={`mailto:${salon.email}`}>{salon.email}</a></p>
+      </address>
+      <ul class="site-footer__social">
+        <li><a href={salon.instagram} target="_blank" rel="noopener"><SocialIcon kind="instagram" /><span>Instagram</span></a></li>
+        <li><a href={salon.facebook} target="_blank" rel="noopener"><SocialIcon kind="facebook" /><span>Facebook</span></a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__head">Години</h2>
+      <p>Понеділок — субота: <span class="num">10:00–20:00</span></p>
+      <p class="site-footer__muted">Неділя — вихідний</p>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__head">Сторінки</h2>
+      <ul class="site-footer__pages">
+        {futurePages.map((p) => <li><FutureLink>{p}</FutureLink></li>)}
+      </ul>
+      <ul class="site-footer__lang" aria-label="Мова сайту">
+        <li><span class="site-footer__lang-on" aria-current="true">UA</span></li>
+        <li><FutureLink>EN</FutureLink></li>
+        <li><FutureLink>PL</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <p>© L'etual. Салон краси у Львові.</p>
+  </div>
+</footer>

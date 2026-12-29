@@ -1,0 +1,176 @@
+---
+// Homepage of L'etual — design/concept.md: the page is coloured like hair, from tone 3 (hero) to tone 10 (visit).
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ToneScale from "../components/ToneScale.astro";
+import PriceTabs from "../components/PriceTabs.astro";
+import Button from "../components/Button.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Phones from "../components/Phones.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { salon, mainPhone, brands } from "../data/salon";
+const B = import.meta.env.BASE_URL;
+
+const title = "Салон краси L'etual у Львові — ціни, запис, вул. І. Франка, 50";
+const description = "Експерт-салон L'Oréal у центрі Львова з 2010 року: фарбування, догляд, стрижки, манікюр, косметологія. Ціни з прайсу, запис за телефоном (098) 441 04 34.";
+
+const srcset = (name: string, widths: number[], ext: "avif" | "webp") =>
+  widths.map((w) => `${B}img/${name}-${w}.${ext} ${w}w`).join(", ");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  name: salon.name,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: salon.street,
+    addressLocality: salon.city,
+    addressCountry: "UA",
+  },
+  telephone: salon.phones.map((p) => p.e164),
+  email: salon.email,
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "10:00",
+    closes: "20:00",
+  }],
+  sameAs: [salon.instagram, salon.facebook],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SE-R003" set:html={JSON.stringify(jsonLd)} />
+  <SiteHeader slot="header" />
+  <ToneScale />
+
+  <Section id="hero" rec="WA-R002" class="tone tone--3 hero" label="Початок">
+    <div class="container hero__grid">
+      <h1 class="hero__title" data-rec="W-R003, SE-R001"><span class="hero__line">Салон краси L'etual у центрі Львова —</span> <span class="hero__line hero__line--italic">експерт-салон L'Oréal з 2010 року</span></h1>
+      <div class="hero__text">
+        <p class="hero__lead">Колір, догляд і стрижки для жінок, чоловіків і дітей на вул. І. Франка, 50. Працюємо на професійній косметиці L'Oréal Professionnel і Kerastase.</p>
+        <div class="hero__actions" data-hero-actions>
+          <Button href={mainPhone.href} rec="W-R001, GA-R001, MA-R001, SE-R004">Зателефонувати <span class="num">{mainPhone.label}</span></Button>
+          <Button href={salon.direct} variant="outline" external rec="W-R001, GA-R001, MA-R001">Написати в Direct</Button>
+        </div>
+        <p class="hero__hours"><span class="hero__hours-label">Працюємо:</span> пн–сб, <span class="num">10:00–20:00</span></p>
+      </div>
+      <figure class="hero__photo">
+        <picture data-rec="W-R004, GA-R002, MA-R004, MA-R003">
+          <source type="image/avif" srcset={srcset("salon-curls", [480, 800, 1200], "avif")} sizes="(min-width: 768px) 34vw, 100vw" />
+          <source type="image/webp" srcset={srcset("salon-curls", [480, 800, 1200], "webp")} sizes="(min-width: 768px) 34vw, 100vw" />
+          <img src={`${B}img/salon-curls-800.webp`} width="1200" height="1800" alt="Майстер салону L'etual накручує локони клієнтці" fetchpriority="high" decoding="async" />
+        </picture>
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="prices" rec="GA-R003, MA-R002, WA-R001" class="tone tone--5 prices" label="Ціни">
+    <div class="container prices__grid">
+      <div class="prices__main">
+        <h2 class="section-title" data-reveal>Ціни з прайсу салону</h2>
+        <p class="section-intro" data-reveal style="--reveal-delay:80ms">Вартість основних послуг — одразу на головній, щоб порівняти й обрати без зайвих запитань.</p>
+        <PriceTabs />
+      </div>
+      <aside class="prices__aside" aria-label="Інші послуги">
+        <p>Також: брови та вії, депіляція (віск, шугаринг), косметологія, обгортання — вартість уточнюйте за телефоном.</p>
+        <Phones class="phones--stack" />
+        <p class="prices__more"><FutureLink>Повний прайс</FutureLink></p>
+      </aside>
+    </div>
+  </Section>
+
+  <Section id="expertise" class="tone tone--7 expertise" label="Експертиза">
+    <div class="container expertise__grid">
+      <div class="expertise__head">
+        <h2 class="section-title" data-reveal>Колір і відновлення — наша головна робота</h2>
+      </div>
+      <div class="expertise__fact" data-reveal style="--reveal-delay:80ms">
+        <p class="expertise__since" aria-label="з 2010 року"><span aria-hidden="true">з 2010</span></p>
+        <p>З 2010 року салон має статус L'Oréal Salon Expert і понад 10 років працює з L'Oréal Professionnel та Kerastase.</p>
+      </div>
+      <figure class="expertise__photo">
+        <picture data-rec="MA-R003">
+          <source type="image/avif" srcset={srcset("orising", [480, 800, 1200], "avif")} sizes="(min-width: 768px) 45vw, 100vw" />
+          <source type="image/webp" srcset={srcset("orising", [480, 800, 1200], "webp")} sizes="(min-width: 768px) 45vw, 100vw" />
+          <img src={`${B}img/orising-800.webp`} width="1200" height="1028" alt="Засіб для відновлення волосся ORising на полиці салону" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="expertise__care">
+        <h3 class="sub-title">Відновлення волосся</h3>
+        <p>Після фарбування й мелірування відновлюємо волосся процедурами Olaplex, Kerastase та ORising.</p>
+        <h3 class="sub-title">Бренди салону</h3>
+        <ul class="brand-list">
+          {brands.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+      <div class="expertise__team">
+        <p>У команді — перукарі-модельєри, колорист, трихолог-реабілітолог, візажист-бровіст, майстер нігтьового сервісу, косметолог.</p>
+        <FutureLink>Команда</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="offers" rec="MA-R002, WA-R003" class="tone tone--9 offers" label="Сертифікати й акції">
+    <div class="container offers__grid">
+      <h2 class="section-title offers__title" data-reveal>Сертифікати й акції</h2>
+      <div class="offers__gift">
+        <figure class="offers__photo">
+          <picture data-rec="MA-R003">
+            <source type="image/avif" srcset={srcset("certificate", [480, 800, 1080], "avif")} sizes="(min-width: 768px) 42vw, 100vw" />
+            <source type="image/webp" srcset={srcset("certificate", [480, 800, 1080], "webp")} sizes="(min-width: 768px) 42vw, 100vw" />
+            <img src={`${B}img/certificate-800.webp`} width="1080" height="959" alt="Подарунковий сертифікат «Етуаль» у чорному конверті з золотим тисненням" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <h3 class="sub-title">Подарунковий сертифікат</h3>
+        <p>На суму від 400 до 5000 грн і вище. Сертифікат можна придбати онлайн — переказом.</p>
+        <Button href={salon.direct} external>Замовити сертифікат у Direct</Button>
+      </div>
+      <ul class="offers__deals">
+        <li class="deal">
+          <p class="deal__value">−15%</p>
+          <p class="deal__text">кожному за візит з подругою</p>
+        </li>
+        <li class="deal">
+          <p class="deal__value">−10%</p>
+          <p class="deal__text">на всі послуги в день народження</p>
+        </li>
+        <li class="offers__more"><FutureLink>Умови акцій</FutureLink></li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="visit" rec="WA-R004" class="tone tone--10 visit" label="Контакти">
+    <div class="container visit__grid">
+      <h2 class="section-title visit__title">Як нас знайти</h2>
+      <div class="visit__block">
+        <h3 class="visit__head">Адреса</h3>
+        <p class="visit__big">{salon.address}</p>
+        <p class="visit__muted">Власна парковка для гостей салону</p>
+        <a class="text-link" href={salon.map} target="_blank" rel="noopener">Відкрити на карті</a>
+      </div>
+      <div class="visit__block">
+        <h3 class="visit__head">Години роботи</h3>
+        <p class="visit__big">Пн–сб: <span class="num">10:00–20:00</span></p>
+        <p class="visit__muted">Неділя — вихідний</p>
+      </div>
+      <div class="visit__block">
+        <h3 class="visit__head">Телефони й пошта</h3>
+        <Phones class="phones--big" />
+        <p><a class="text-link" href={`mailto:${salon.email}`}>{salon.email}</a></p>
+      </div>
+      <div class="visit__book">
+        <h3 class="visit__head" data-rec="S-R011">Три способи записатися</h3>
+        <div class="visit__actions">
+          <Button href={mainPhone.href}>Зателефонувати</Button>
+          <Button href={salon.direct} variant="outline" external>Instagram Direct</Button>
+          <Button href={salon.booking} variant="outline" external>Онлайн-запис</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <SiteFooter slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

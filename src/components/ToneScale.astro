@@ -1,0 +1,19 @@
+---
+// Signature: colourist tone scale, fixed at the left on wide screens. Each plate is an anchor to its section.
+// Level numbers and the hover note are drawn by CSS (attr(data-v), attr(data-tone)), not as text.
+import { tones } from "../data/salon";
+---
+<nav class="tone-scale" aria-label="Шкала тону — розділи сторінки">
+  <ol>
+    {tones.map((t) => (
+      <li data-v={t.level} data-tone={t.tone}>
+        <a
+          class="tone-scale__plate"
+          href={`#${t.id}`}
+          data-target={t.id}
+          aria-label={`${t.section} (рівень тону: ${t.tone})`}
+        ></a>
+      </li>
+    ))}
+  </ol>
+</nav>

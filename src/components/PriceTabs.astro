@@ -1,0 +1,46 @@
+---
+// Price switcher (tabs by direction). Without scripts every panel is shown in a row; .js hides inactive panels.
+import Button from "./Button.astro";
+import { priceTabs, salon, mainPhone } from "../data/salon";
+---
+<div class="price-tabs" data-tabs>
+  <div class="price-tabs__bar">
+    <div class="price-tabs__list" role="tablist" aria-label="Напрями послуг">
+      {priceTabs.map((t, i) => (
+        <button
+          class="price-tabs__tab"
+          type="button"
+          role="tab"
+          id={`tab-${t.id}`}
+          aria-controls={`panel-${t.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+        >{t.title}</button>
+      ))}
+      <span class="price-tabs__indicator" aria-hidden="true"></span>
+    </div>
+  </div>
+  {priceTabs.map((t, i) => (
+    <div
+      class:list={["price-tabs__panel", { "is-active": i === 0 }]}
+      role="tabpanel"
+      id={`panel-${t.id}`}
+      aria-labelledby={`tab-${t.id}`}
+      tabindex="0"
+    >
+      <h3 class="price-tabs__nojs-title">{t.title}</h3>
+      <ul class="price-list">
+        {t.rows.map((r) => (
+          <li class="price-list__row">
+            <span class="price-list__name">{r.name}</span>
+            <span class="price-list__price">{r.price}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="price-tabs__book">
+        <Button href={mainPhone.href}>Записатися</Button>
+        <Button href={salon.booking} variant="outline" external>Онлайн-запис</Button>
+      </div>
+    </div>
+  ))}
+</div>

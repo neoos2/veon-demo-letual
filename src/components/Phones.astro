@@ -1,0 +1,13 @@
+---
+// Both salon phones: visible «Тел.:» label, each number its own tel: link, a visible separator between them.
+import { salon } from "../data/salon";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const [a, b] = salon.phones;
+---
+<p class:list={["phones", cls]}>
+  <span class="phones__label">Тел.:</span>
+  <a class="phones__num" href={a.href}>{a.label}</a>
+  <span class="phones__sep" aria-hidden="true">/</span>
+  <a class="phones__num" href={b.href}>{b.label}</a>
+</p>

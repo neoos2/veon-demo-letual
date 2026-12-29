@@ -1,0 +1,8 @@
+---
+// Mobile booking bar: two equal buttons, appears once the hero buttons leave the view.
+import { salon, mainPhone } from "../data/salon";
+---
+<div class="mbar" data-mbar data-rec="W-R002">
+  <a class="mbar__btn mbar__btn--call" href={mainPhone.href}>Зателефонувати</a>
+  <a class="mbar__btn" href={salon.direct} target="_blank" rel="noopener">Direct</a>
+</div>
